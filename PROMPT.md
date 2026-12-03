@@ -1,0 +1,33 @@
+# Design prompt: dark developer-tool landing page
+
+Reusable brief for rebuilding this style for any product. Replace the content slots, keep the structure and motion.
+
+## Stack
+Next.js App Router, React, TypeScript, Tailwind CSS, framer-motion, HTML5 canvas for the animated sections. Fonts: Geist (600 for tight, -0.03em display headlines, 400 for body) and JetBrains Mono (kickers, numbered tabs, code diffs, badges). Self-host the fonts with next/font/local.
+
+## Tokens
+- Canvas `#0A0A0C`, panels `#121215` with 1px `rgba(255,255,255,0.08)` borders
+- Text `#FAFAFA`, muted `#8E8E98`
+- Accent (CTAs, active states): Atlas uses blue `#4D8DFF`. Swap for any brand colour
+- Diff colours: mint `#25E2A8` for additions, red `#FF4D4D` for removals
+- Canvas ribbons run accent, cyan, mint, red
+
+## Sections
+1. Sticky glass navbar: logo left, centred links, white pill CTA right. Blur and border appear after scrolling.
+2. Hero: mono kicker, two-line headline whose last word cycles every 3s with a mint/red block character scramble. Below it an app window with numbered tabs 01 to 05 that autoplay with a progress bar, switch with a framer-motion shared `layoutId` underline, pause on hover, and show illustrative mock UIs.
+3. Pillars grid with hairline borders, a tile strip and a statement card. Never invent customers, logos, quotes or metrics.
+4. Canvas section: 28 bezier ribbons over a faint grid, chaotic on the left and converging into one line on the right, bending near the pointer, with copy on the right.
+5. Three alternating deep dives: mono kicker, headline, dark mock window on one side, four-item list on the other.
+6. Accordion with five items and an orange (accent) progress bar on the left, and an orbiting node-graph sphere on the right: about 500 dots on a Fibonacci sphere, glowing orbit arcs, proximity lines, floating pill badges that change with the active item.
+7. Footer: logo and icons row, five link columns with accent headings, full-width halftone dotted wordmark fading toward the bottom (sampled from text coverage on a grid), boxed newsletter bar, legal row.
+
+## Performance and accessibility
+- One `useCanvasLoop` hook: devicePixelRatio capped at 2, ResizeObserver, IntersectionObserver pauses offscreen canvases, pointer tracking.
+- `prefers-reduced-motion`: render one still frame, no scramble, no autoplay motion.
+- Labelled tabs and accordion buttons, `aria-label` on the scramble word.
+- Keep every mock UI labelled as illustrative.
+
+## Rules we followed
+- No comments in code.
+- All copy lives in components as plain arrays, easy to replace.
+- Static export (`output: "export"`), no server needed.
