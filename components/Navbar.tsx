@@ -5,10 +5,11 @@ import Logo from "./Logo";
 import { links } from "@/lib/site";
 
 const nav = [
-  { label: "Platform", href: "#platform" },
-  { label: "atlas-web", href: "#web" },
-  { label: "How it works", href: "#how" },
-  { label: "Contact", href: "#contact" },
+  { label: "Platform", href: links.platform },
+  { label: "atlas-web", href: links.web },
+  { label: "How it works", href: links.how },
+  { label: "TASC", href: links.tasc },
+  { label: "FAQ", href: links.faq },
 ];
 
 export default function Navbar() {
@@ -28,7 +29,7 @@ export default function Navbar() {
       }`}
     >
       <div className="section grid h-14 grid-cols-[1fr_auto] items-center md:grid-cols-[1fr_auto_1fr]">
-        <a href="#top" className="flex items-center gap-2 font-semibold tracking-display">
+        <a href={links.home} className="flex items-center gap-2 font-semibold tracking-display">
           <Logo />
           <span>Atlas</span>
         </a>

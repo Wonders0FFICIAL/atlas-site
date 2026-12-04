@@ -2,23 +2,16 @@
 
 import { useCanvasLoop } from "@/lib/canvas";
 import Logo from "./Logo";
+import Newsletter from "./Newsletter";
 import { links } from "@/lib/site";
 
 const COLS = [
-  { h: "Atlas", items: [["Message passing", "#platform"], ["Shared memory", "#platform"], ["Channels", "#how"]] },
-  { h: "atlas-web", items: [["Web framework", "#web"], ["Routes", "#web"], ["Async", "#web"]] },
-  { h: "Explore", items: [["How it works", "#how"], ["Platform", "#platform"]] },
-  { h: "Company", items: [["About", "#top"], ["Contact", "#contact"]] },
-  { h: "Contact", items: [["hello@atlas.example", links.mail]] },
+  { h: "Atlas", items: [["Message passing", links.platform], ["Shared memory", "/#path"], ["Ring demo", "/#ring"]] },
+  { h: "atlas-web", items: [["Web framework", links.web], ["How it works", links.how]] },
+  { h: "Security", items: [["TASC", links.tasc]] },
+  { h: "Explore", items: [["Use cases", "/#uses"], ["FAQ", links.faq]] },
+  { h: "Legal", items: [["Terms of Use", links.terms], ["Privacy Policy", links.privacy]] },
 ];
-
-function Icon({ d, label, href }: { d: string; label: string; href: string }) {
-  return (
-    <a href={href} aria-label={label} className="grid h-8 w-8 place-items-center rounded-md text-muted transition-colors hover:text-ink">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d={d} /></svg>
-    </a>
-  );
-}
 
 function Wordmark() {
   const ref = useCanvasLoop(
@@ -32,11 +25,12 @@ function Wordmark() {
       o.fillStyle = "#fff";
       o.textAlign = "center";
       o.textBaseline = "alphabetic";
+      const family = getComputedStyle(document.body).fontFamily;
       let size = h * 1.2;
-      o.font = `700 ${size}px Geist, system-ui, sans-serif`;
+      o.font = `700 ${size}px ${family}`;
       const m = o.measureText("ATLAS");
       size = Math.min(size * ((w * 0.98) / m.width), h * 1.25);
-      o.font = `700 ${size}px Geist, system-ui, sans-serif`;
+      o.font = `700 ${size}px ${family}`;
       o.fillText("ATLAS", w / 2, h * 0.92);
       const data = o.getImageData(0, 0, w, h).data;
       const gap = Math.max(5, Math.round(w / 190));
@@ -64,12 +58,10 @@ export default function Footer() {
     <footer className="border-t border-hair">
       <div className="section pt-14">
         <div className="flex items-center justify-between">
-          <a href="/" className="flex items-center gap-2 font-semibold tracking-display" aria-label="Atlas home">
+          <a href={links.home} className="flex items-center gap-2 font-semibold tracking-display" aria-label="Atlas home">
             <Logo size={28} />
+            <span>Atlas</span>
           </a>
-          <div className="flex items-center gap-1">
-            <Icon label="Email" href={links.mail} d="M2 5h20v14H2V5Zm2.4 2L12 12.6 19.6 7H4.4ZM20 8.9l-8 5.7-8-5.7V17h16V8.9Z" />
-          </div>
         </div>
 
         <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
@@ -93,35 +85,12 @@ export default function Footer() {
       </div>
 
       <div className="section">
-        <form
-          action={links.mail}
-          method="post"
-          encType="text/plain"
-          className="grid items-center gap-5 rounded-lg border border-hair bg-panel/50 p-5 lg:grid-cols-[auto_1fr_1.2fr] lg:gap-8 lg:px-8"
-        >
-          <p className="text-sm font-semibold text-accent">Sign up for our newsletter</p>
-          <div className="flex gap-3">
-            <label htmlFor="nl" className="sr-only">Email</label>
-            <input
-              id="nl"
-              name="email"
-              type="email"
-              required
-              placeholder="youremail@domain.com"
-              className="min-w-0 flex-1 rounded-md border border-hair bg-obsidian px-4 py-2.5 text-sm outline-none placeholder:text-muted focus:border-accent"
-            />
-            <button type="submit" className="rounded-md border border-hair bg-white/[0.04] px-5 text-sm font-semibold transition-colors hover:bg-white/10">
-              Subscribe
-            </button>
-          </div>
-          <p className="text-[11px] leading-relaxed text-muted">
-            Signing up opens an email to the Atlas team. We only use your address for occasional project updates.
-          </p>
-        </form>
+        <Newsletter />
 
         <div className="flex flex-col gap-3 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           <nav className="flex gap-6 text-ink/85" aria-label="Legal">
-            <a href="#top" className="hover:text-ink">About</a>
+            <a href={links.terms} className="hover:text-ink">Terms of Use</a>
+            <a href={links.privacy} className="hover:text-ink">Privacy Policy</a>
             <a href={links.mail} className="hover:text-ink">Contact</a>
           </nav>
           <p>Atlas © 2026</p>

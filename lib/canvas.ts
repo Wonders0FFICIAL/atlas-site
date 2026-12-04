@@ -19,7 +19,11 @@ export function useCanvasLoop(draw: Draw, opts: { still?: boolean } = {}) {
     let h = 0;
     let raf = 0;
     let visible = false;
-    let start = performance.now();
+    const start = performance.now();
+
+    const redraw = () => {
+      if (w && (reduce || opts.still)) drawRef.current(ctx, w, h, 0, pointer);
+    };
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -29,7 +33,7 @@ export function useCanvasLoop(draw: Draw, opts: { still?: boolean } = {}) {
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (reduce || opts.still) drawRef.current(ctx, w, h, 0, pointer);
+      redraw();
     };
 
     const frame = (now: number) => {
@@ -47,7 +51,6 @@ export function useCanvasLoop(draw: Draw, opts: { still?: boolean } = {}) {
       ([e]) => {
         visible = e.isIntersecting;
         if (visible && !raf && !reduce && !opts.still) {
-          start = performance.now() - (start ? 0 : 0);
           raf = requestAnimationFrame(frame);
         }
       },
@@ -60,8 +63,13 @@ export function useCanvasLoop(draw: Draw, opts: { still?: boolean } = {}) {
       pointer.x = e.clientX - r.left;
       pointer.y = e.clientY - r.top;
       pointer.on = true;
+      redraw();
     };
-    const leave = () => { pointer.on = false; };
+    const leave = () => {
+      pointer.on = false;
+      redraw();
+    };
+    document.fonts.ready.then(redraw);
     canvas.addEventListener("pointermove", move);
     canvas.addEventListener("pointerleave", leave);
 

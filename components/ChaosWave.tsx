@@ -38,7 +38,7 @@ export default function ChaosWave() {
       ctx.stroke();
     }
 
-    const sec = t / 1000;
+    const sec = t;
     const steps = 80;
     const cy = h / 2;
     for (let r = 0; r < COUNT; r++) {
