@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import HeroVisual from "./HeroVisual";
 import ScrambleWord from "./ScrambleWord";
 import { links } from "@/lib/site";
 import { ChannelWindow, LayoutWindow, ReceiveWindow, SendWindow, ServeWindow } from "./mock/Windows";
@@ -105,14 +106,14 @@ export default function Hero() {
     <section className="relative overflow-hidden pt-32 sm:pt-40">
       <div className="dot-grid pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" aria-hidden="true" />
       <div className="section relative">
-        <p className="kicker text-accent">[ Rust · IPC · Shared memory ]</p>
-        <div className="mt-6">
-          <h1 className="display text-4xl font-semibold sm:text-6xl lg:text-7xl">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-6">
+          <div>
+            <p className="kicker text-accent">[ Rust · IPC · Shared memory ]</p>
+            <h1 className="display mt-6 text-4xl font-semibold sm:text-6xl xl:text-7xl">
             Let processes talk.
             <br />
             Without <ScrambleWord words={WORDS} />.
           </h1>
-          <div>
             <p className="mt-8 max-w-xl text-lg text-muted">
               Atlas is a message passing API for shared memory, so processes on one machine can talk fast. atlas-web is a Rust web framework built to sit on top of it.
             </p>
@@ -121,6 +122,7 @@ export default function Hero() {
               <a href={links.how} className="btn-ghost">See how it works</a>
             </div>
           </div>
+          <HeroVisual />
         </div>
         <AppWindow />
       </div>

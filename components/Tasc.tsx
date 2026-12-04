@@ -1,10 +1,9 @@
-import Reveal from "./Reveal";
 import { links } from "@/lib/site";
 
 export default function Tasc() {
   return (
     <section id="tasc" className="section scroll-mt-28 py-16">
-      <Reveal>
+      <div>
         <div className="grid items-center overflow-hidden rounded-xl border border-hair bg-panel lg:grid-cols-[1.4fr_1fr]">
           <div className="p-8 sm:p-12">
             <p className="kicker text-accent">[ Security · TASC ]</p>
@@ -28,7 +27,7 @@ export default function Tasc() {
             </svg>
           </div>
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }

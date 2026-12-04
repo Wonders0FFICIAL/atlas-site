@@ -1,7 +1,7 @@
-import Reveal from "./Reveal";
 
 const QUESTIONS = [
   ["What is Atlas?", "A message passing IPC API for shared memory. Processes on one machine exchange messages through memory they share."],
+  ["Who makes Atlas?", "Atlas is a product of JR., a software company building tools for developers, businesses and everyday people."],
   ["What is atlas-web?", "A backend web framework written in Rust, in the same family as hyper with tokio, or actix."],
   ["Does Atlas work across machines?", "Shared memory is local to one machine, so Atlas is described here for processes on the same machine."],
   ["Are the code samples the real API?", "No. They are illustrative, and names may change."],
@@ -13,11 +13,11 @@ export default function Faq() {
   return (
     <section id="faq" className="section scroll-mt-28 py-16">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-        <Reveal>
+        <div>
           <p className="kicker text-muted">[ FAQ ]</p>
           <h2 className="display mt-4 text-3xl font-semibold sm:text-5xl">Straight answers.</h2>
-        </Reveal>
-        <Reveal delay={0.05}>
+        </div>
+        <div>
           <div className="divide-y divide-white/[0.08] border-y border-hair">
             {QUESTIONS.map(([q, a]) => (
               <details key={q} className="group py-5">
@@ -29,7 +29,7 @@ export default function Faq() {
               </details>
             ))}
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

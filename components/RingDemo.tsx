@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Reveal from "./Reveal";
 
 const SIZE = 12;
 
@@ -14,7 +13,7 @@ export default function RingDemo() {
   return (
     <section id="ring" className="section scroll-mt-28 py-16">
       <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <Reveal>
+        <div>
           <p className="kicker text-accent">[ Try the idea ]</p>
           <h2 className="display mt-4 text-3xl font-semibold sm:text-4xl">One region, one writer, one reader.</h2>
           <p className="mt-5 text-muted">
@@ -28,8 +27,8 @@ export default function RingDemo() {
               Receive message
             </button>
           </div>
-        </Reveal>
-        <Reveal delay={0.05}>
+        </div>
+        <div>
           <div className="panel p-5 sm:p-6">
             <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
               {Array.from({ length: SIZE }, (_, i) => {
@@ -50,7 +49,7 @@ export default function RingDemo() {
             </p>
             <p className="mt-3 border-t border-hair pt-3 font-mono text-[10px] text-muted">Illustrative concept. It does not describe Atlas internals.</p>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

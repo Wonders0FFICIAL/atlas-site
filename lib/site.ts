@@ -2,6 +2,8 @@ export const NAME = "Atlas";
 
 export const EMAIL = "hello@atlas.jrofficial.org";
 
+export const JR_URL = "https://jrofficial.org";
+
 export const links = {
   home: "/",
   platform: "/#platform",

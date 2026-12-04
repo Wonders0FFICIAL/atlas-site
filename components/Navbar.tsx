@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Logo from "./Logo";
+import Brand from "./Brand";
 import { links } from "@/lib/site";
 
 const nav = [
@@ -16,7 +16,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 8);
+    const on = () => setScrolled(window.scrollY > 40);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
@@ -29,10 +29,7 @@ export default function Navbar() {
       }`}
     >
       <div className="section grid h-14 grid-cols-[1fr_auto] items-center md:grid-cols-[1fr_auto_1fr]">
-        <a href={links.home} className="flex items-center gap-2 font-semibold tracking-display">
-          <Logo />
-          <span>Atlas</span>
-        </a>
+        <Brand collapsed={scrolled} />
         <nav className="hidden items-center gap-7 text-sm text-muted md:flex" aria-label="Primary">
           {nav.map((n) => (
             <a key={n.label} href={n.href} className="transition-colors hover:text-ink">
