@@ -17,9 +17,9 @@ const mono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Atlas – Backend project management",
+  title: "Atlas – Message passing over shared memory",
   description:
-    "Atlas keeps backend projects on track, from the first task to the release, with timed security controls built in.",
+    "Atlas is a message passing IPC API for shared memory. atlas-web is a Rust web framework built to sit on top of it.",
 };
 
 export const viewport: Viewport = {

@@ -6,8 +6,8 @@ import { links } from "@/lib/site";
 
 const nav = [
   { label: "Platform", href: "#platform" },
+  { label: "atlas-web", href: "#web" },
   { label: "How it works", href: "#how" },
-  { label: "TASC", href: "#tasc" },
   { label: "Contact", href: "#contact" },
 ];
 

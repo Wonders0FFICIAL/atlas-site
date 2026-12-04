@@ -6,11 +6,11 @@ import { useCanvasLoop } from "@/lib/canvas";
 import Reveal from "./Reveal";
 
 const ITEMS = [
-  { t: "Plan", d: "Break the work into tasks, give each an owner and pick the sprint.", pills: ["tasks", "sprint", "owners"] },
-  { t: "Build", d: "Track the services and branches each task touches as the code takes shape.", pills: ["services", "branches", "status"] },
-  { t: "Review", d: "Changes arrive with test results and comments, so reviewers see everything at once.", pills: ["diff", "checks", "comments"] },
-  { t: "Secure", d: "TASC grants the access a release needs for a set time, then takes it back.", pills: ["TASC", "timed", "expires"] },
-  { t: "Ship", d: "Pipelines build, test, scan and deploy, and the audit trail records it all.", pills: ["pipeline", "release", "audit"] },
+  { t: "Create a channel", d: "Name a channel and choose the message type it carries.", pills: ["channel", "typed", "named"] },
+  { t: "Share the memory", d: "The channel lives in memory that both processes can reach.", pills: ["shared", "region", "no sockets"] },
+  { t: "Send", d: "A producer sends a message and carries on with its work.", pills: ["send", "async", "producer"] },
+  { t: "Receive", d: "A consumer awaits the next message and handles it.", pills: ["recv", "await", "consumer"] },
+  { t: "Serve", d: "atlas-web answers HTTP requests and passes work to your processes.", pills: ["atlas-web", "HTTP", "routes"] },
 ];
 
 const DURATION = 5000;
@@ -127,7 +127,7 @@ export default function HowItWorks() {
       <Reveal>
         <p className="kicker text-muted">[ How it works ]</p>
         <h2 className="display mt-4 max-w-2xl text-3xl font-semibold sm:text-5xl">
-          From the first task to the release.
+          From one channel to a running service.
         </h2>
       </Reveal>
       <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.1fr]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>

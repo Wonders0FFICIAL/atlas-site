@@ -4,7 +4,7 @@ export const links = {
   home: "/",
   platform: "#platform",
   how: "#how",
-  tasc: "#tasc",
+  web: "#web",
   contact: "#contact",
   mail: "mailto:hello@atlas.example",
 };

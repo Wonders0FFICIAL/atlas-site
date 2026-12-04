@@ -76,12 +76,12 @@ export default function ChaosWave() {
           <canvas ref={ref} className="absolute inset-0 h-full w-full" aria-hidden="true" />
         </div>
         <Reveal className="flex flex-col justify-center p-8 sm:p-12">
-          <p className="kicker text-accent">[ From scattered to shipped ]</p>
+          <p className="kicker text-accent">[ From tangled to direct ]</p>
           <h2 className="display mt-4 text-3xl font-semibold sm:text-4xl">
-            Backlogs are noise. Atlas turns them into one clear line.
+            Sockets and glue code are noise. Atlas gives you one clear line.
           </h2>
           <p className="mt-5 text-muted">
-            Tickets, services, access requests and releases usually live in different tools. Atlas lines them up so the whole team sees the same path from idea to production.
+            Services on one machine often talk through layers of serialisation and network calls. Atlas lets them share memory and pass messages directly, and atlas-web puts them on the web.
           </p>
           <a href={links.how} className="btn-pill mt-8 self-start">See how it works</a>
         </Reveal>

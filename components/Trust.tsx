@@ -1,19 +1,19 @@
 import Reveal from "./Reveal";
 
 const PILLARS = [
-  ["Projects and tasks", "Plan sprints and keep every task owned, estimated and visible."],
-  ["Services", "See which backend services are healthy, deploying or degraded."],
-  ["Reviews", "Review changes with checks and comments in one place."],
-  ["Pipelines", "Build, test, scan and release with a clear path to production."],
-  ["Timed security", "TASC grants access for a set time and ends it on its own."],
-  ["Audit trail", "Every change, grant and release is recorded."],
+  ["Message passing", "Typed messages move between processes through named channels."],
+  ["Shared memory", "Channels live in memory the processes share, so data is not pushed through sockets."],
+  ["Async friendly", "Send and receive with await, ready for async Rust."],
+  ["atlas-web", "A Rust web framework in the family of hyper, tokio and actix."],
+  ["Built in Rust", "Memory safety and a strong type system where they matter most."],
+  ["Small surface", "A compact API that is quick to learn."],
 ];
 
 const TILES = [
-  ["Plan", "tasks and sprints"],
-  ["Build", "services and pipelines"],
-  ["Review", "diffs and checks"],
-  ["Secure", "timed access"],
+  ["IPC", "message passing"],
+  ["SHM", "shared memory"],
+  ["Rust", "safe systems code"],
+  ["Web", "atlas-web"],
 ];
 
 export default function Trust() {
@@ -22,7 +22,7 @@ export default function Trust() {
       <Reveal>
         <p className="kicker text-muted">[ Platform ]</p>
         <h2 className="display mt-4 max-w-2xl text-3xl font-semibold sm:text-5xl">
-          Everything a backend team needs to stay on track.
+          Fast local messaging, and a web framework to match.
         </h2>
       </Reveal>
       <Reveal delay={0.05}>
@@ -47,7 +47,7 @@ export default function Trust() {
         </div>
         <figure className="flex flex-col justify-between bg-panel p-8">
           <blockquote className="display text-2xl font-semibold sm:text-3xl">
-            Backend work is easier when everything has an owner, a status and a clock.
+            Processes should talk to each other the way functions call each other.
           </blockquote>
           <figcaption className="mt-8 font-mono text-[11px] uppercase tracking-wider text-muted">The Atlas idea</figcaption>
         </figure>

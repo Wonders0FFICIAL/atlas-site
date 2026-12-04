@@ -4,16 +4,16 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import ScrambleWord from "./ScrambleWord";
 import { links } from "@/lib/site";
-import { BoardWindow, PipelineWindow, ReviewWindow, ServicesWindow, TascWindow } from "./mock/Windows";
+import { ChannelWindow, LayoutWindow, ReceiveWindow, SendWindow, ServeWindow } from "./mock/Windows";
 
-const WORDS = ["on track", "on time", "secure", "in sync"];
+const WORDS = ["copying", "waiting", "locking", "blocking"];
 
 const TABS = [
-  { id: "plan", label: "Plan", View: BoardWindow },
-  { id: "build", label: "Build", View: ServicesWindow },
-  { id: "review", label: "Review", View: ReviewWindow },
-  { id: "secure", label: "Secure", View: TascWindow },
-  { id: "ship", label: "Ship", View: PipelineWindow },
+  { id: "channel", label: "Channel", View: ChannelWindow },
+  { id: "send", label: "Send", View: SendWindow },
+  { id: "receive", label: "Receive", View: ReceiveWindow },
+  { id: "serve", label: "Serve", View: ServeWindow },
+  { id: "layout", label: "Layout", View: LayoutWindow },
 ];
 
 const DURATION = 6000;
@@ -49,7 +49,7 @@ function AppWindow() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div role="tablist" aria-label="Atlas workflow steps" className="grid grid-cols-2 gap-px overflow-hidden rounded-t-xl border border-b-0 border-hair bg-hair sm:grid-cols-5">
+      <div role="tablist" aria-label="Atlas code examples" className="grid grid-cols-2 gap-px overflow-hidden rounded-t-xl border border-b-0 border-hair bg-hair sm:grid-cols-5">
         {TABS.map((t, i) => {
           const on = i === active;
           return (
@@ -104,16 +104,16 @@ export default function Hero() {
     <section className="relative overflow-hidden pt-32 sm:pt-40">
       <div className="dot-grid pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" aria-hidden="true" />
       <div className="section relative">
-        <p className="kicker text-accent">[ Backend project management ]</p>
+        <p className="kicker text-accent">[ Rust · IPC · Shared memory ]</p>
         <div className="mt-6">
           <h1 className="display text-4xl font-semibold sm:text-6xl lg:text-7xl">
-            Ship the backend.
+            Let processes talk.
             <br />
-            Keep every project <ScrambleWord words={WORDS} />.
+            Without <ScrambleWord words={WORDS} />.
           </h1>
           <div>
             <p className="mt-8 max-w-xl text-lg text-muted">
-              Atlas brings tasks, services, reviews and timed security controls into one place, so backend teams always know what is next.
+              Atlas is a message passing API for shared memory, so processes on one machine can talk fast. atlas-web is a Rust web framework built to sit on top of it.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href={links.contact} className="btn-pill">Get started</a>

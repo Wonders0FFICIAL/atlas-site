@@ -5,8 +5,8 @@ import Logo from "./Logo";
 import { links } from "@/lib/site";
 
 const COLS = [
-  { h: "Platform", items: [["Projects", "#platform"], ["Services", "#platform"], ["Reviews", "#platform"], ["Pipelines", "#platform"]] },
-  { h: "Security", items: [["TASC", "#tasc"], ["Timed access", "#tasc"], ["Audit trail", "#tasc"]] },
+  { h: "Atlas", items: [["Message passing", "#platform"], ["Shared memory", "#platform"], ["Channels", "#how"]] },
+  { h: "atlas-web", items: [["Web framework", "#web"], ["Routes", "#web"], ["Async", "#web"]] },
   { h: "Explore", items: [["How it works", "#how"], ["Platform", "#platform"]] },
   { h: "Company", items: [["About", "#top"], ["Contact", "#contact"]] },
   { h: "Contact", items: [["hello@atlas.example", links.mail]] },
@@ -115,7 +115,7 @@ export default function Footer() {
             </button>
           </div>
           <p className="text-[11px] leading-relaxed text-muted">
-            Signing up opens an email to the Atlas team. We only use your address for occasional product updates.
+            Signing up opens an email to the Atlas team. We only use your address for occasional project updates.
           </p>
         </form>
 

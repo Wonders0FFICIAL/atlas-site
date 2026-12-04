@@ -1,39 +1,39 @@
 import Reveal from "./Reveal";
-import { BoardWindow, ServicesWindow, TascWindow } from "./mock/Windows";
+import { ChannelWindow, LayoutWindow, ServeWindow } from "./mock/Windows";
 
 const BLOCKS = [
   {
-    kicker: "01 · Projects",
-    title: "One board for every backend task.",
-    View: BoardWindow,
+    kicker: "01 · Atlas",
+    title: "Message passing over shared memory.",
+    View: ChannelWindow,
     items: [
-      ["Sprints and backlogs", "Plan the work and keep priorities clear."],
-      ["Ownership", "Every task has an owner and a status."],
-      ["Service tags", "Group work by service, database or worker."],
-      ["Review built in", "Move from task to review without switching tools."],
+      ["Named channels", "Create a channel once and open it by name from any process."],
+      ["Typed messages", "Send Rust types, not loose bytes."],
+      ["Shared memory", "Channels live in memory the processes share."],
+      ["Async ready", "Send and receive with await."],
     ],
   },
   {
-    kicker: "02 · Services and pipelines",
-    title: "See what is running, and what is about to.",
-    View: ServicesWindow,
+    id: "web",
+    kicker: "02 · atlas-web",
+    title: "A Rust web framework on top.",
+    View: ServeWindow,
     items: [
-      ["Service health", "Healthy, deploying or degraded at a glance."],
-      ["Versioned releases", "Know which version runs where."],
-      ["Pipeline steps", "Build, test, scan and deploy in order."],
-      ["Clear failures", "See which step failed and why."],
+      ["Routes and handlers", "Plain async functions become HTTP endpoints."],
+      ["Async from the ground up", "Built for tokio style runtimes."],
+      ["Extractors and JSON", "Pull data from requests and return typed responses."],
+      ["Talks to Atlas", "Hand work to other processes through channels."],
     ],
   },
   {
-    id: "tasc",
-    kicker: "03 · TASC",
-    title: "Access that ends on its own.",
-    View: TascWindow,
+    kicker: "03 · Together",
+    title: "From the web request to the worker.",
+    View: LayoutWindow,
     items: [
-      ["Timed grants", "Give access for a set time, nothing longer."],
-      ["Automatic expiry", "Access ends when the timer does."],
-      ["Requests and approvals", "Know who asked for what, and who said yes."],
-      ["Audit trail", "Every grant is recorded."],
+      ["One machine", "Processes share a region of memory."],
+      ["Producers and consumers", "Any process can send, any process can receive."],
+      ["Web in front", "atlas-web takes the request and passes it on."],
+      ["Small moving parts", "Fewer layers between your services."],
     ],
   },
 ];
