@@ -1,6 +1,6 @@
 # Design prompt: dark developer-tool landing page
 
-Reusable brief for rebuilding this style for any product. Replace the content slots, keep the structure and motion.
+Reusable brief for rebuilding this style for any product. Replace the content slots, keep the structure and motion. For what the product is, read CONTEXT.md.
 
 ## Stack
 Next.js App Router, React, TypeScript, Tailwind CSS, framer-motion, HTML5 canvas for the animated sections. Fonts: Geist (600 for tight, -0.03em display headlines, 400 for body) and JetBrains Mono (kickers, numbered tabs, code diffs, badges). Self-host the fonts with next/font/local.
@@ -8,7 +8,7 @@ Next.js App Router, React, TypeScript, Tailwind CSS, framer-motion, HTML5 canvas
 ## Tokens
 - Canvas `#0A0A0C`, panels `#121215` with 1px `rgba(255,255,255,0.08)` borders
 - Text `#FAFAFA`, muted `#8E8E98`
-- Accent (CTAs, active states): Atlas uses blue `#4D8DFF`. Swap for any brand colour
+- Accent (CTAs, active states): Atlas uses blue `#4D8DFF`. Swap for any brand colour. In code it is the `accent` token in `tailwind.config.ts`; the canvases hold the same colour as RGB (`77,141,255`), so change both
 - Diff colours: mint `#25E2A8` for additions, red `#FF4D4D` for removals
 - Canvas ribbons run accent, cyan, mint, red
 
@@ -31,3 +31,11 @@ Next.js App Router, React, TypeScript, Tailwind CSS, framer-motion, HTML5 canvas
 - No comments in code.
 - All copy lives in components as plain arrays, easy to replace.
 - Static export (`output: "export"`), no server needed.
+
+## Code mock windows
+Hero tabs and deep dives show small illustrative code windows (`components/mock/Windows.tsx`): a tiny tokenizer colours keywords in the accent, strings in mint, types in sky blue and comments in muted grey. Every window carries a note that the API is illustrative until the real one is known.
+
+## Lessons from building it
+- Keep the headline to two lines at 7xl, with the cycling word last, or it wraps badly.
+- The footer wordmark is sampled from text coverage, so fit its font size to the canvas width.
+- Check the page at phone width, and with reduced motion on.
