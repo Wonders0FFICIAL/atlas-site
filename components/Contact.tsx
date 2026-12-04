@@ -1,5 +1,5 @@
 import Reveal from "./Reveal";
-import { links } from "@/lib/site";
+import { EMAIL, links } from "@/lib/site";
 
 export default function Contact() {
   return (
@@ -10,7 +10,7 @@ export default function Contact() {
           <h2 className="display mx-auto mt-4 max-w-2xl text-3xl font-semibold sm:text-5xl">
             Building something that needs fast local messaging?
           </h2>
-          <a href={links.mail} className="btn-pill mt-8 inline-flex">hello@atlas.example</a>
+          <a href={links.mail} className="btn-pill mt-8 inline-flex">{EMAIL}</a>
         </div>
       </Reveal>
     </section>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import ScrambleWord from "./ScrambleWord";
 import { links } from "@/lib/site";
 import { ChannelWindow, LayoutWindow, ReceiveWindow, SendWindow, ServeWindow } from "./mock/Windows";
@@ -21,10 +21,11 @@ const DURATION = 6000;
 function AppWindow() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const reduce = useReducedMotion();
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || reduce) return;
     let raf = 0;
     let start = performance.now();
     const tick = (now: number) => {
@@ -39,7 +40,7 @@ function AppWindow() {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [paused, active]);
+  }, [paused, active, reduce]);
 
   const View = TABS[active].View;
 
@@ -62,7 +63,7 @@ function AppWindow() {
                 setActive(i);
                 setProgress(0);
               }}
-              className={`relative bg-panel px-4 py-3 text-left transition-colors ${on ? "text-ink" : "text-muted hover:text-ink"}`}
+              className={`relative bg-panel px-4 py-3 text-left transition-colors last:col-span-2 sm:last:col-span-1 ${on ? "text-ink" : "text-muted hover:text-ink"}`}
             >
               <span className="flex items-center justify-between">
                 <span className="font-mono text-[11px]">
@@ -78,7 +79,7 @@ function AppWindow() {
           );
         })}
       </div>
-      <div className="rounded-b-xl border border-hair bg-panel/60 p-3 sm:p-5">
+      <div className="min-w-0 rounded-b-xl border border-hair bg-panel/60 p-3 sm:p-5">
         <AnimatePresence mode="wait">
           <motion.div
             key={TABS[active].id}

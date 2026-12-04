@@ -43,7 +43,7 @@ export default function DeepDives() {
     <section className="section space-y-28 py-16">
       {BLOCKS.map(({ id, kicker, title, View, items }, i) => (
         <div key={kicker} id={id} className="scroll-mt-28 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <Reveal className={i % 2 ? "lg:order-2" : ""}>
+          <Reveal className={i % 2 ? "min-w-0 lg:order-2" : "min-w-0"}>
             <View />
           </Reveal>
           <Reveal delay={0.05}>

@@ -45,7 +45,18 @@ body {
 @keyframes pulse-soft { 50% { opacity: 0.35; } }
 .pulse-soft { animation: pulse-soft 1.8s ease-in-out infinite; }
 
+@keyframes ticker { to { transform: translateX(-50%); } }
+.ticker { animation: ticker 40s linear infinite; }
+.ticker:hover { animation-play-state: paused; }
+
+@keyframes travel { from { left: 0; opacity: 0; } 15%, 85% { opacity: 1; } to { left: 100%; opacity: 0; } }
+.travel { animation: travel 2.4s linear infinite; }
+
+@keyframes sweep { to { transform: rotate(360deg); } }
+.sweep { transform-origin: 100px 100px; animation: sweep 12s linear infinite; }
+
 @media (prefers-reduced-motion: reduce) {
+  .ticker, .travel, .sweep { animation: none; }
   html { scroll-behavior: auto; }
   .pulse-soft { animation: none; }
 }

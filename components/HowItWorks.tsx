@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCanvasLoop } from "@/lib/canvas";
 import Reveal from "./Reveal";
 
@@ -41,7 +41,7 @@ function Sphere({ active }: { active: number }) {
     const cx = w / 2;
     const cy = h / 2;
     const R = Math.min(w, h) * 0.38;
-    const spin = t / 1000 * 0.25 + (p.on ? (p.x - cx) / w * 0.6 : 0);
+    const spin = t * 0.25 + (p.on ? (p.x - cx) / w * 0.6 : 0);
     const tilt = 0.35 + (p.on ? (p.y - cy) / h * 0.3 : 0);
     const ca = Math.cos(tilt);
     const sa = Math.sin(tilt);
@@ -60,7 +60,7 @@ function Sphere({ active }: { active: number }) {
     const hot = activeRef.current;
     for (const q of pts) {
       const near = (q.d + 1) / 2;
-      const glow = Math.max(0, Math.sin((q.x + q.y) * 0.02 + t / 600 + hot) - 0.82) * 5;
+      const glow = Math.max(0, Math.sin((q.x + q.y) * 0.02 + t / 0.6 + hot) - 0.82) * 5;
       ctx.fillStyle = glow > 0.2 ? `rgba(77,141,255,${0.4 + glow * 0.5})` : `rgba(250,250,250,${0.1 + near * 0.55})`;
       ctx.beginPath();
       ctx.arc(q.x, q.y, 0.7 + near * 1.1 + glow, 0, Math.PI * 2);
@@ -85,7 +85,7 @@ function Sphere({ active }: { active: number }) {
 
     for (let k = 0; k < 3; k++) {
       const rr = R * (1.12 + k * 0.14);
-      const start = t / 1000 * (0.5 - k * 0.15) + hot + k * 2;
+      const start = t * (0.5 - k * 0.15) + hot + k * 2;
       ctx.strokeStyle = k === 0 ? "rgba(77,141,255,0.8)" : "rgba(56,189,248,0.35)";
       ctx.lineWidth = k === 0 ? 1.6 : 1;
       ctx.shadowColor = "rgba(77,141,255,0.8)";
@@ -104,9 +104,10 @@ export default function HowItWorks() {
   const [active, setActive] = useState(0);
   const [progress, setProgress] = useState(0);
   const [paused, setPaused] = useState(false);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || reduce) return;
     let raf = 0;
     let start = performance.now();
     const tick = (now: number) => {
@@ -120,7 +121,7 @@ export default function HowItWorks() {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [paused, active]);
+  }, [paused, active, reduce]);
 
   return (
     <section id="how" className="section py-24">

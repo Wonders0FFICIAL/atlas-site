@@ -9,7 +9,7 @@ function tokens(line: string) {
 function Line({ text, tone }: { text: string; tone?: "add" | "dim" }) {
   const bg = tone === "add" ? "bg-mint/10" : "";
   return (
-    <div className={`px-4 ${bg}`}>
+    <div className={`whitespace-pre px-4 ${bg}`}>
       {tokens(text).map((t, i) => {
         let cls = "text-ink/90";
         if (t.startsWith("//")) cls = "text-muted";

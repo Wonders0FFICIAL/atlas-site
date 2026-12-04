@@ -1,10 +1,16 @@
 export const NAME = "Atlas";
 
+export const EMAIL = "hello@atlas.jrofficial.org";
+
 export const links = {
   home: "/",
-  platform: "#platform",
-  how: "#how",
-  web: "#web",
-  contact: "#contact",
-  mail: "mailto:hello@atlas.example",
+  platform: "/#platform",
+  how: "/#how",
+  web: "/#web",
+  tasc: "/#tasc",
+  faq: "/#faq",
+  contact: "/#contact",
+  privacy: "/privacy/",
+  terms: "/terms/",
+  mail: `mailto:${EMAIL}`,
 };
