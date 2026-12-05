@@ -14,13 +14,13 @@ export default function Brand({ collapsed }: { collapsed: boolean }) {
     <a
       href={links.home}
       aria-label="Atlas home"
-      className="group flex items-center justify-self-start"
+      className="flex items-center justify-self-start"
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       onFocus={() => setHover(true)}
       onBlur={() => setHover(false)}
     >
-      <span className="relative z-10 flex [&>svg]:h-9 [&>svg]:w-9 lg:[&>svg]:h-11 lg:[&>svg]:w-11 rounded-full transition duration-300 group-hover:rotate-[-8deg] group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(77,141,255,0.65)]">
+      <span className="relative z-10 flex [&>svg]:h-9 [&>svg]:w-9 lg:[&>svg]:h-11 lg:[&>svg]:w-11">
         <Logo size={28} inverted={open} />
       </span>
       <span className="block overflow-hidden" aria-hidden="true">
