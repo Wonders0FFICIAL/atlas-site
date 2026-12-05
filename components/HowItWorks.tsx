@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCanvasLoop } from "@/lib/canvas";
-import Reveal from "./Reveal";
 
 const ITEMS = [
   { t: "Create a channel", d: "Name a channel and choose the message type it carries.", pills: ["channel", "typed", "named"] },
@@ -125,12 +124,12 @@ export default function HowItWorks() {
 
   return (
     <section id="how" className="section py-24">
-      <Reveal>
+      <div>
         <p className="kicker text-muted">[ How it works ]</p>
         <h2 className="display mt-4 max-w-2xl text-3xl font-semibold sm:text-5xl">
           From one channel to a running service.
         </h2>
-      </Reveal>
+      </div>
       <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.1fr]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
         <ul className="relative">
           {ITEMS.map((it, i) => {
@@ -153,25 +152,17 @@ export default function HowItWorks() {
                     <span className="font-mono text-[11px] text-accent">0{i + 1}</span>
                     <span className={`text-xl font-semibold tracking-display transition-colors ${on ? "text-ink" : "text-muted"}`}>{it.t}</span>
                   </span>
-                  <AnimatePresence initial={false}>
-                    {on && (
-                      <motion.p
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25 }}
-                        className="overflow-hidden pt-3 text-muted"
-                      >
-                        {it.d}
-                      </motion.p>
-                    )}
-                  </AnimatePresence>
+                  <span className={`grid transition-all duration-300 ease-linear ${on ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"}`}>
+                    <span className="overflow-hidden">
+                      <span className="block h-[5.25rem] pt-3 text-muted sm:h-[3.75rem]">{it.d}</span>
+                    </span>
+                  </span>
                 </button>
               </li>
             );
           })}
         </ul>
-        <div className="relative aspect-square min-h-[340px] overflow-hidden rounded-xl border border-hair bg-panel">
+        <div className="relative aspect-square min-w-0 overflow-hidden sm:min-h-[340px] rounded-xl border border-hair bg-panel">
           <Sphere active={active} />
           <AnimatePresence mode="wait">
             <motion.div

@@ -18,5 +18,5 @@ const SECTIONS = [
 ];
 
 export default function Terms() {
-  return <LegalPage title="Terms of Use" updated="4 December 2026" intro="These terms apply when you use the Atlas website. If you do not agree with them, please do not use the site." sections={SECTIONS} />;
+  return <LegalPage title="Terms of Use" updated="4 December 2026" intro="Atlas is a product of JR. These terms apply when you use the Atlas website. If you do not agree with them, please do not use the site." sections={SECTIONS} />;
 }

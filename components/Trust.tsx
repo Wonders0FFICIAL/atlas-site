@@ -1,4 +1,3 @@
-import Reveal from "./Reveal";
 
 const PILLARS = [
   ["Message passing", "Typed messages move between processes through named channels."],
@@ -19,13 +18,13 @@ const TILES = [
 export default function Trust() {
   return (
     <section id="platform" className="section scroll-mt-28 py-24">
-      <Reveal>
+      <div>
         <p className="kicker text-muted">[ Platform ]</p>
         <h2 className="display mt-4 max-w-2xl text-3xl font-semibold sm:text-5xl">
           Fast local messaging, and a web framework to match.
         </h2>
-      </Reveal>
-      <Reveal delay={0.05}>
+      </div>
+      <div>
         <div className="mt-12 grid gap-px overflow-hidden rounded-xl border border-hair bg-hair sm:grid-cols-2 lg:grid-cols-3">
           {PILLARS.map(([t, d], i) => (
             <div key={t} className="bg-obsidian p-6 transition-colors hover:bg-panel">
@@ -35,7 +34,7 @@ export default function Trust() {
             </div>
           ))}
         </div>
-      </Reveal>
+      </div>
       <div className="mt-px grid gap-px overflow-hidden rounded-xl border border-hair bg-hair md:mt-6 md:grid-cols-[1fr_1.4fr]">
         <div className="grid grid-cols-2 gap-px bg-hair">
           {TILES.map(([n, l]) => (

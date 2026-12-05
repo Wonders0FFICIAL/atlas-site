@@ -1,4 +1,3 @@
-import Reveal from "./Reveal";
 import { ChannelWindow, LayoutWindow, ServeWindow } from "./mock/Windows";
 
 const BLOCKS = [
@@ -43,10 +42,10 @@ export default function DeepDives() {
     <section className="section space-y-28 py-16">
       {BLOCKS.map(({ id, kicker, title, View, items }, i) => (
         <div key={kicker} id={id} className="scroll-mt-28 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <Reveal className={i % 2 ? "min-w-0 lg:order-2" : "min-w-0"}>
+          <div className={i % 2 ? "min-w-0 lg:order-2" : "min-w-0"}>
             <View />
-          </Reveal>
-          <Reveal delay={0.05}>
+          </div>
+          <div>
             <p className="kicker text-accent">[ {kicker} ]</p>
             <h2 className="display mt-4 text-3xl font-semibold sm:text-4xl">{title}</h2>
             <ul className="mt-8 divide-y divide-white/[0.08] border-y border-hair">
@@ -57,7 +56,7 @@ export default function DeepDives() {
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </div>
         </div>
       ))}
     </section>

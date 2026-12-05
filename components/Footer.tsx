@@ -1,6 +1,7 @@
 "use client";
 
 import { useCanvasLoop } from "@/lib/canvas";
+import JrBadge from "./JrBadge";
 import Logo from "./Logo";
 import Newsletter from "./Newsletter";
 import { links } from "@/lib/site";
@@ -57,11 +58,12 @@ export default function Footer() {
   return (
     <footer className="border-t border-hair">
       <div className="section pt-14">
-        <div className="flex items-center justify-between">
-          <a href={links.home} className="flex items-center gap-2 font-semibold tracking-display" aria-label="Atlas home">
-            <Logo size={28} />
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <a href={links.home} className="flex items-center gap-2.5 text-lg font-semibold tracking-display" aria-label="Atlas home">
+            <Logo size={30} />
             <span>Atlas</span>
           </a>
+          <JrBadge />
         </div>
 
         <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
@@ -93,7 +95,7 @@ export default function Footer() {
             <a href={links.privacy} className="hover:text-ink">Privacy Policy</a>
             <a href={links.mail} className="hover:text-ink">Contact</a>
           </nav>
-          <p>Atlas © 2026</p>
+          <p>Atlas © 2026 JR.</p>
         </div>
       </div>
     </footer>

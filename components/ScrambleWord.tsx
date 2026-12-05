@@ -12,7 +12,7 @@ function rand() {
   return POOL[Math.floor(Math.random() * POOL.length)];
 }
 
-export default function ScrambleWord({ words }: { words: string[] }) {
+export default function ScrambleWord({ words, suffix = "" }: { words: string[]; suffix?: string }) {
   const [index, setIndex] = useState(0);
   const [cells, setCells] = useState<Cell[]>(() =>
     words[0].split("").map((ch) => ({ ch, tone: "settled" as const }))
@@ -75,9 +75,13 @@ export default function ScrambleWord({ words }: { words: string[] }) {
     return clear;
   }, [words]);
 
+  const longest = words.reduce((a, b) => (b.length > a.length ? b : a));
+
   return (
-    <span className="inline-block whitespace-pre text-ink" aria-label={words[index]}>
-      <span aria-hidden="true">
+    <span className="relative inline-block whitespace-pre text-ink">
+      <span className="sr-only">{words[index]}{suffix}</span>
+      <span className="invisible" aria-hidden="true">{longest}{suffix}</span>
+      <span className="absolute left-0 top-0 whitespace-pre" aria-hidden="true">
         {cells.map((c, i) => (
           <span
             key={i}
@@ -92,6 +96,7 @@ export default function ScrambleWord({ words }: { words: string[] }) {
             {c.ch}
           </span>
         ))}
+        {suffix}
       </span>
     </span>
   );

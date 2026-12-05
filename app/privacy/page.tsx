@@ -19,5 +19,5 @@ const SECTIONS = [
 ];
 
 export default function Privacy() {
-  return <LegalPage title="Privacy Policy" updated="4 December 2026" intro="This policy explains what personal data Atlas receives through this website, why, and what you can do about it." sections={SECTIONS} />;
+  return <LegalPage title="Privacy Policy" updated="4 December 2026" intro="Atlas is a product of JR. This policy explains what personal data Atlas receives through this website, why, and what you can do about it." sections={SECTIONS} />;
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import { useCanvasLoop } from "@/lib/canvas";
-import Reveal from "./Reveal";
 import { links } from "@/lib/site";
 
 const COUNT = 28;
@@ -75,7 +74,7 @@ export default function ChaosWave() {
         <div className="relative min-h-[320px] border-b border-hair lg:border-b-0 lg:border-r">
           <canvas ref={ref} className="absolute inset-0 h-full w-full" aria-hidden="true" />
         </div>
-        <Reveal className="flex flex-col justify-center p-8 sm:p-12">
+        <div className="flex flex-col justify-center p-8 sm:p-12">
           <p className="kicker text-accent">[ From tangled to direct ]</p>
           <h2 className="display mt-4 text-3xl font-semibold sm:text-4xl">
             Sockets and glue code are noise. Atlas gives you one clear line.
@@ -84,7 +83,7 @@ export default function ChaosWave() {
             Services on one machine often talk through layers of serialisation and network calls. Atlas lets them share memory and pass messages directly, and atlas-web puts them on the web.
           </p>
           <a href={links.how} className="btn-pill mt-8 self-start">See how it works</a>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

@@ -1,4 +1,3 @@
-import Reveal from "./Reveal";
 
 const PATHS = [
   { name: "Over a local socket", tone: "red", steps: ["Serialise", "Write", "Kernel buffer", "Read", "Deserialise"] },
@@ -8,15 +7,15 @@ const PATHS = [
 export default function MessagePath() {
   return (
     <section id="path" className="section scroll-mt-28 py-16">
-      <Reveal>
+      <div>
         <p className="kicker text-muted">[ The message path ]</p>
         <h2 className="display mt-4 max-w-2xl text-3xl font-semibold sm:text-5xl">Fewer stops between two processes.</h2>
-      </Reveal>
+      </div>
       <div className="mt-12 space-y-4">
         {PATHS.map((p) => {
           const good = p.tone === "mint";
           return (
-            <Reveal key={p.name}>
+            <div key={p.name}>
               <div className="panel p-5 sm:p-6">
                 <p className={`kicker ${good ? "text-mint" : "text-diff"}`}>{good ? "+" : "-"} {p.name}</p>
                 <div className="relative mt-5">
@@ -32,7 +31,7 @@ export default function MessagePath() {
                   </ol>
                 </div>
               </div>
-            </Reveal>
+            </div>
           );
         })}
       </div>
