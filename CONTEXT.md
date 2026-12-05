@@ -5,7 +5,7 @@ Hand this file, plus PROMPT.md, to a new chat. Repo: https://github.com/Wonders0
 ## What Atlas is
 - Atlas is a product of **JR.** (https://jrofficial.org).
 - **Atlas:** a message passing IPC (inter-process communication) API for shared memory. Processes on one machine exchange messages through memory they share.
-- **atlas-web:** a backend web framework written in Rust, in the same family as hyper with tokio, or actix.
+- **atlas-web:** a backend web framework written in Rust. For understanding only: it is similar to hyper with tokio, or actix. Never name these on the site.
 
 - **TASC:** the Timed Atlassian Security Controller, part of Atlas.
 - **Contact email:** `hello@atlas.jrofficial.org`.

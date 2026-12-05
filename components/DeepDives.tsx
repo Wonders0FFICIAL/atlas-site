@@ -19,7 +19,7 @@ const BLOCKS = [
     View: ServeWindow,
     items: [
       ["Routes and handlers", "Plain async functions become HTTP endpoints."],
-      ["Async from the ground up", "Built for tokio style runtimes."],
+      ["Async from the ground up", "Built around async Rust."],
       ["Extractors and JSON", "Pull data from requests and return typed responses."],
       ["Talks to Atlas", "Hand work to other processes through channels."],
     ],

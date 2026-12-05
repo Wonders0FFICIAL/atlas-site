@@ -107,7 +107,7 @@ export function ServeWindow() {
       lines={[
         "use atlas_web::{App, Json};",
         "",
-        "#[tokio::main]",
+        "#[atlas_web::main]",
         "async fn main() {",
         "    let app = App::new().get(\"/orders/:id\", get_order);",
         '    app.listen("0.0.0.0:8080").await;',
