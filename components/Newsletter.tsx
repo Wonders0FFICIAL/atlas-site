@@ -1,12 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { EMAIL, links } from "@/lib/site";
+import { BUTTONDOWN_USERNAME, EMAIL, links } from "@/lib/site";
 
 export default function Newsletter() {
   const [opened, setOpened] = useState(false);
 
+  const hosted = BUTTONDOWN_USERNAME !== "";
+
   const submit = (e: React.FormEvent<HTMLFormElement>) => {
+    if (hosted) return;
     e.preventDefault();
     const address = String(new FormData(e.currentTarget).get("email"));
     const subject = encodeURIComponent("Subscribe to Atlas updates");
@@ -16,7 +19,13 @@ export default function Newsletter() {
   };
 
   return (
-    <form onSubmit={submit} className="grid grid-cols-[minmax(0,1fr)] items-center gap-5 rounded-lg border border-hair bg-panel/50 p-5 lg:grid-cols-[auto_1fr_1.2fr] lg:gap-8 lg:px-8">
+    <form
+      onSubmit={submit}
+      action={hosted ? `https://buttondown.com/api/emails/embed-subscribe/${BUTTONDOWN_USERNAME}` : undefined}
+      method={hosted ? "post" : undefined}
+      target={hosted ? "_blank" : undefined}
+      className="grid grid-cols-[minmax(0,1fr)] items-center gap-5 rounded-lg border border-hair bg-panel/50 p-5 lg:grid-cols-[auto_1fr_1.2fr] lg:gap-8 lg:px-8">
+      {hosted && <input type="hidden" name="embed" value="1" />}
       <p className="text-sm font-semibold text-accent">Sign up for our newsletter</p>
       <div className="flex min-w-0 gap-3">
         <label htmlFor="nl" className="sr-only">Email</label>

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms of Use – Atlas",
   description: "The terms for using the Atlas website.",
+  alternates: { canonical: `${SITE_URL}/terms/` },
 };
 
 const SECTIONS = [

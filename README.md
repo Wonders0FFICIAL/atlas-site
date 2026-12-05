@@ -1,5 +1,9 @@
 # Atlas site
 
+## Newsletter
+
+Set `BUTTONDOWN_USERNAME` in `lib/site.ts` to collect signups with Buttondown. While it is empty, the form opens an email draft instead.
+
 Marketing site for Atlas, built with Next.js, Tailwind and framer-motion.
 
 ```

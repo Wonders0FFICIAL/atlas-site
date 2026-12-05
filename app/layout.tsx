@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { NAME, SITE_URL } from "@/lib/site";
 
 const geist = localFont({
   src: "./fonts/geist.woff2",
@@ -17,6 +18,9 @@ const mono = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  openGraph: { type: "website", siteName: NAME },
+  twitter: { card: "summary_large_image" },
   title: "Atlas – Message passing over shared memory",
   description:
     "Atlas is a message passing IPC API for shared memory. atlas-web is a Rust web framework built to sit on top of it.",
