@@ -44,7 +44,7 @@ export default function RingDemo() {
                 );
               })}
             </div>
-            <p className="mt-4 font-mono text-[11px] text-muted" role="status">
+            <p className="mt-4 min-h-[2.5rem] font-mono text-[11px] text-muted" role="status">
               {ring.count} of {SIZE} slots in use{full ? ". Full: the producer has to wait." : empty ? ". Empty: the consumer has to wait." : "."}
             </p>
             <p className="mt-3 border-t border-hair pt-3 font-mono text-[10px] text-muted">Illustrative concept. It does not describe Atlas internals.</p>

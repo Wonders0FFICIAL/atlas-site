@@ -1,48 +1,116 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import Brand from "./Brand";
 import { links } from "@/lib/site";
 
 const nav = [
-  { label: "Platform", href: links.platform },
-  { label: "atlas-web", href: links.web },
-  { label: "How it works", href: links.how },
-  { label: "TASC", href: links.tasc },
-  { label: "FAQ", href: links.faq },
+  { id: "platform", label: "Platform", href: links.platform },
+  { id: "web", label: "atlas-web", href: links.web },
+  { id: "how", label: "How it works", href: links.how },
+  { id: "tasc", label: "TASC", href: links.tasc },
+  { id: "faq", label: "FAQ", href: links.faq },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [current, setCurrent] = useState("");
+  const [hovered, setHovered] = useState("");
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 40);
+    const on = () => {
+      setScrolled(window.scrollY > 40);
+      const line = window.innerHeight * 0.35;
+      const found = nav.find((n) => {
+        const r = document.getElementById(n.id)?.getBoundingClientRect();
+        return r && r.top <= line && r.bottom > line;
+      });
+      setCurrent(found?.id ?? "");
+    };
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const key = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [open]);
+
+  const solid = scrolled || open;
+
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
-        scrolled ? "border-hair bg-obsidian/70 backdrop-blur-xl" : "border-transparent bg-transparent"
-      }`}
-    >
-      <div className="section grid h-14 grid-cols-[1fr_auto] items-center md:grid-cols-[1fr_auto_1fr]">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3">
+      <div
+        className={`pointer-events-auto mx-auto grid h-14 grid-cols-[1fr_auto] items-center rounded-full border pl-3 pr-2 transition-all duration-500 md:grid-cols-[1fr_auto_1fr] ${
+          solid
+            ? "max-w-[1040px] border-white/10 bg-panel/75 shadow-[0_12px_40px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl"
+            : "max-w-[1160px] border-transparent bg-transparent"
+        }`}
+      >
         <Brand collapsed={scrolled} />
-        <nav className="hidden items-center gap-7 text-sm text-muted md:flex" aria-label="Primary">
-          {nav.map((n) => (
-            <a key={n.label} href={n.href} className="transition-colors hover:text-ink">
-              {n.label}
-            </a>
-          ))}
+        <nav className="hidden items-center text-[13px] font-medium md:flex" aria-label="Primary" onMouseLeave={() => setHovered("")}>
+          {nav.map((n) => {
+            const on = current === n.id;
+            return (
+              <a
+                key={n.id}
+                href={n.href}
+                aria-current={on ? "location" : undefined}
+                onMouseEnter={() => setHovered(n.id)}
+                className={`relative whitespace-nowrap rounded-full px-3 py-2 transition-colors lg:px-4 ${on || hovered === n.id ? "text-ink" : "text-muted"}`}
+              >
+                {hovered === n.id && (
+                  <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full border border-white/10 bg-white/[0.07]" transition={{ type: "spring", stiffness: 420, damping: 32 }} />
+                )}
+                <span className="relative">{n.label}</span>
+                <span className={`absolute bottom-0.5 left-1/2 h-0.5 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_8px_#4D8DFF] transition-all duration-300 ${on ? "w-4 opacity-100" : "w-0 opacity-0"}`} aria-hidden="true" />
+              </a>
+            );
+          })}
         </nav>
-        <div className="flex items-center justify-end gap-3">
-          <a href={links.contact} className="btn-pill">
-            Get started <span aria-hidden="true">&rarr;</span>
+        <div className="flex items-center justify-end gap-2">
+          <a href={links.contact} className="btn-nav group">
+            Get started
+            <span className="grid h-6 w-6 place-items-center rounded-full bg-obsidian text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-rotate-45" aria-hidden="true">&rarr;</span>
           </a>
+          <button
+            type="button"
+            aria-label="Menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((o) => !o)}
+            className="relative h-10 w-10 shrink-0 rounded-full border border-white/10 bg-white/[0.05] md:hidden"
+          >
+            <span className={`absolute left-3 h-0.5 w-4 rounded-full bg-ink transition-all duration-300 ${open ? "top-[18px] rotate-45" : "top-[14px]"}`} />
+            <span className={`absolute left-3 h-0.5 w-4 rounded-full bg-ink transition-all duration-300 ${open ? "top-[18px] -rotate-45" : "top-[22px]"}`} />
+          </button>
         </div>
       </div>
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            id="mobile-menu"
+            aria-label="Mobile"
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.2 }}
+            className="pointer-events-auto mt-2 rounded-3xl border border-white/10 bg-panel/95 p-2 shadow-2xl backdrop-blur-xl md:hidden"
+          >
+            {nav.map((n, i) => (
+              <a key={n.id} href={n.href} onClick={() => setOpen(false)} className="flex items-center gap-3 rounded-2xl px-4 py-3 font-medium transition-colors hover:bg-white/[0.06]">
+                <span className="font-mono text-[11px] text-accent">0{i + 1}</span>
+                {n.label}
+              </a>
+            ))}
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

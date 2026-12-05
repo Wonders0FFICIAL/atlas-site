@@ -32,6 +32,9 @@ body {
   .btn-pill {
     @apply inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-medium text-obsidian transition hover:bg-white;
   }
+  .btn-nav {
+    @apply inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full bg-accent pl-4 pr-2 text-[13px] font-semibold text-obsidian shadow-[0_0_0_rgba(77,141,255,0)] transition duration-300 hover:bg-[#6aa1ff] hover:shadow-[0_0_24px_rgba(77,141,255,0.55)];
+  }
   .btn-ghost {
     @apply inline-flex items-center gap-2 rounded-full border border-hair px-4 py-2 text-sm font-medium text-ink transition hover:border-white/25;
   }

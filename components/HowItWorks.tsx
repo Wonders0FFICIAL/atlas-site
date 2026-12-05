@@ -152,25 +152,17 @@ export default function HowItWorks() {
                     <span className="font-mono text-[11px] text-accent">0{i + 1}</span>
                     <span className={`text-xl font-semibold tracking-display transition-colors ${on ? "text-ink" : "text-muted"}`}>{it.t}</span>
                   </span>
-                  <AnimatePresence initial={false}>
-                    {on && (
-                      <motion.p
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25 }}
-                        className="overflow-hidden pt-3 text-muted"
-                      >
-                        {it.d}
-                      </motion.p>
-                    )}
-                  </AnimatePresence>
+                  <span className={`grid transition-all duration-300 ease-linear ${on ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"}`}>
+                    <span className="overflow-hidden">
+                      <span className="block h-[5.25rem] pt-3 text-muted sm:h-[3.75rem]">{it.d}</span>
+                    </span>
+                  </span>
                 </button>
               </li>
             );
           })}
         </ul>
-        <div className="relative aspect-square min-h-[340px] overflow-hidden rounded-xl border border-hair bg-panel">
+        <div className="relative aspect-square min-w-0 overflow-hidden sm:min-h-[340px] rounded-xl border border-hair bg-panel">
           <Sphere active={active} />
           <AnimatePresence mode="wait">
             <motion.div

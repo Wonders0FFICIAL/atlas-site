@@ -13,7 +13,7 @@ Next.js App Router, React, TypeScript, Tailwind CSS, framer-motion, HTML5 canvas
 - Canvas ribbons run accent, cyan, mint, red
 
 ## Sections
-1. Sticky glass navbar: logo left, centred links, white pill CTA right. Blur and border appear after scrolling.
+1. Floating navbar: transparent at the top, a glass pill after scrolling, links with a sliding hover pill and active-section marker, an accent CTA, and a menu button on phones. The name tucks into the logo on scroll.
 2. Hero: mono kicker, two-line headline whose last word cycles every 3s with a mint/red block character scramble. Below it an app window with numbered tabs 01 to 05 that autoplay with a progress bar, switch with a framer-motion shared `layoutId` underline, pause on hover, and show illustrative mock UIs.
 3. Pillars grid with hairline borders, a tile strip and a statement card. Never invent customers, logos, quotes or metrics.
 4. Canvas section: 28 bezier ribbons over a faint grid, chaotic on the left and converging into one line on the right, bending near the pointer, with copy on the right.
@@ -39,3 +39,4 @@ Hero tabs and deep dives show small illustrative code windows (`components/mock/
 - Keep the headline to two lines at 7xl, with the cycling word last, or it wraps badly.
 - The footer wordmark is sampled from text coverage, so fit its font size to the canvas width.
 - Check the page at phone width, and with reduced motion on.
+- Stop layout jumps: size the cycling word to its longest option and stack tab panels in one grid cell.

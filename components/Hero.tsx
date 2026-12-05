@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import HeroVisual from "./HeroVisual";
 import ScrambleWord from "./ScrambleWord";
 import { links } from "@/lib/site";
@@ -43,8 +43,6 @@ function AppWindow() {
     return () => cancelAnimationFrame(raf);
   }, [paused, active, reduce]);
 
-  const View = TABS[active].View;
-
   return (
     <div
       className="mx-auto mt-16 max-w-[1100px]"
@@ -81,18 +79,18 @@ function AppWindow() {
         })}
       </div>
       <div className="min-w-0 rounded-b-xl border border-hair bg-panel/60 p-3 sm:p-5">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={TABS[active].id}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.28 }}
-            role="tabpanel"
-          >
-            <View />
-          </motion.div>
-        </AnimatePresence>
+        <div className="grid grid-cols-[minmax(0,1fr)]">
+          {TABS.map((t, i) => (
+            <div
+              key={t.id}
+              role="tabpanel"
+              aria-hidden={i !== active}
+              className={`min-w-0 transition-all duration-300 [grid-area:1/1] ${i === active ? "visible translate-y-0 opacity-100" : "invisible translate-y-2 opacity-0"}`}
+            >
+              <t.View />
+            </div>
+          ))}
+        </div>
         <p className="mt-3 text-center font-mono text-[10px] text-muted">
           Illustrative interface.
         </p>
@@ -106,13 +104,15 @@ export default function Hero() {
     <section className="relative overflow-hidden pt-32 sm:pt-40">
       <div className="dot-grid pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" aria-hidden="true" />
       <div className="section relative">
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-6">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-6">
           <div>
             <p className="kicker text-accent">[ Rust · IPC · Shared memory ]</p>
-            <h1 className="display mt-6 text-4xl font-semibold sm:text-6xl xl:text-7xl">
+            <h1 className="display mt-6 text-[2rem] font-semibold leading-[1.1] min-[390px]:text-4xl sm:text-6xl lg:text-[3.25rem] xl:text-[4.25rem]">
             Let processes talk.
             <br />
-            Without <ScrambleWord words={WORDS} />.
+            <span className="whitespace-nowrap">
+                Without <ScrambleWord words={WORDS} suffix="." />
+              </span>
           </h1>
             <p className="mt-8 max-w-xl text-lg text-muted">
               Atlas is a message passing API for shared memory, so processes on one machine can talk fast. atlas-web is a Rust web framework built to sit on top of it.
