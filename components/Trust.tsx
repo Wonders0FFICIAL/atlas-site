@@ -3,7 +3,7 @@ const PILLARS = [
   ["Message passing", "Typed messages move between processes through named channels."],
   ["Shared memory", "Channels live in memory the processes share, so data is not pushed through sockets."],
   ["Async friendly", "Send and receive with await, ready for async Rust."],
-  ["atlas-web", "A Rust web framework in the family of hyper, tokio and actix."],
+  ["atlas-web", "A backend web framework written in Rust."],
   ["Built in Rust", "Memory safety and a strong type system where they matter most."],
   ["Small surface", "A compact API that is quick to learn."],
 ];
