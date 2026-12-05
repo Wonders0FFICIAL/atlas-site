@@ -2,7 +2,7 @@
 
 ## Newsletter
 
-Set `BUTTONDOWN_USERNAME` in `lib/site.ts` to collect signups with Buttondown. While it is empty, the form opens an email draft instead.
+Paste the beehiiv embed code between the backticks of `BEEHIIV_EMBED` in `lib/site.ts`. While it is empty, the form opens an email draft instead.
 
 Marketing site for Atlas, built with Next.js, Tailwind and framer-motion.
 
