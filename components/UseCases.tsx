@@ -8,7 +8,7 @@ const CASES = [
 
 export default function UseCases() {
   return (
-    <section id="uses" className="section scroll-mt-28 py-24">
+    <section id="uses" className="section scroll-mt-28 py-24 max-sm:hidden">
       <div>
         <p className="kicker text-muted">[ Use cases ]</p>
         <h2 className="display mt-4 max-w-2xl text-3xl font-semibold sm:text-5xl">Where local message passing fits.</h2>

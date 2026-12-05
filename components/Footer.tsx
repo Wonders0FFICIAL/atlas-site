@@ -6,6 +6,8 @@ import Logo from "./Logo";
 import Newsletter from "./Newsletter";
 import { links } from "@/lib/site";
 
+const PHONE_HIDDEN = ["/#path", "/#uses"];
+
 const COLS = [
   { h: "Atlas", items: [["Message passing", links.platform], ["Shared memory", "/#path"], ["Ring demo", "/#ring"]] },
   { h: "atlas-web", items: [["Web framework", links.web], ["How it works", links.how]] },
@@ -72,7 +74,7 @@ export default function Footer() {
               <p className="text-sm font-semibold text-accent">{c.h}</p>
               <ul className="mt-5 space-y-3.5 text-sm">
                 {c.items.map(([l, href]) => (
-                  <li key={l}>
+                  <li key={l} className={PHONE_HIDDEN.includes(href) ? "max-sm:hidden" : undefined}>
                     <a href={href} className="text-ink/85 transition-colors hover:text-ink">{l}</a>
                   </li>
                 ))}
