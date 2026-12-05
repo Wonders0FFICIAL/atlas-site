@@ -1,0 +1,1 @@
+Atlas: message passing over shared memory. A JR. product.

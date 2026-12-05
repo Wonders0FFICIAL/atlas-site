@@ -11,10 +11,10 @@ const NODES = [
 ];
 
 export default function HeroVisual() {
-  const ref = useCanvasLoop((ctx, w, h, t, p) => {
+  const ref = useCanvasLoop((ctx, w, h, t) => {
     ctx.clearRect(0, 0, w, h);
-    const cx = w / 2 + (p.on ? (p.x - w / 2) * 0.03 : 0);
-    const cy = h / 2 + (p.on ? (p.y - h / 2) * 0.03 : 0);
+    const cx = w / 2;
+    const cy = h / 2;
     const R = Math.min(w, h) * 0.24;
     const family = getComputedStyle(ctx.canvas).fontFamily;
 
