@@ -9,8 +9,9 @@ export default function Tasc() {
             <p className="kicker text-accent">[ Security · TASC ]</p>
             <h2 className="display mt-4 text-3xl font-semibold sm:text-5xl">Timed Atlassian Security Controller.</h2>
             <p className="mt-5 max-w-lg text-muted">
-              Atlas has TASC, its timed security controller. Full details of how it works are still to come.
+              Atlas has TASC, its timed security controller.
             </p>
+            <p className="mt-2 max-w-lg text-muted">More details coming soon.</p>
             <a href={links.contact} className="btn-pill mt-8">Ask about TASC</a>
           </div>
           <div className="dot-grid grid place-items-center border-t border-hair p-8 lg:h-full lg:border-l lg:border-t-0">

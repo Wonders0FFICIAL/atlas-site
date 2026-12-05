@@ -1,12 +1,28 @@
 
-const QUESTIONS = [
+import type { ReactNode } from "react";
+
+const QUESTIONS: [string, ReactNode][] = [
   ["What is Atlas?", "A message passing IPC API for shared memory. Processes on one machine exchange messages through memory they share."],
-  ["Who makes Atlas?", "Atlas is a product of JR., a software company building tools for developers, businesses and everyday people."],
-  ["What is atlas-web?", "A backend web framework written in Rust, in the same family as hyper with tokio, or actix."],
+  [
+    "Who makes Atlas?",
+    <>
+      Atlas is a product of JR., a software company. Learn more about us at{" "}
+      <a
+        href="https://jrofficial.org"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-accent underline underline-offset-4"
+      >
+        jrofficial.org
+      </a>
+      .
+    </>,
+  ],
+  ["What is atlas-web?", "A backend web framework written in Rust."],
   ["Does Atlas work across machines?", "Shared memory is local to one machine, so Atlas is described here for processes on the same machine."],
   ["Are the code samples the real API?", "No. They are illustrative, and names may change."],
-  ["What is TASC?", "The Timed Atlassian Security Controller, part of Atlas. More details are still to come."],
-  ["Where are benchmarks, platforms and licence details?", "They have not been published on this site yet. Email us if you need to know."],
+  ["What is TASC?", "The Timed Atlassian Security Controller, part of Atlas."],
+  ["Where are benchmarks, platforms and licence details?", "Email us if you need to know."],
 ];
 
 export default function Faq() {

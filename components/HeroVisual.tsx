@@ -108,7 +108,7 @@ export default function HeroVisual() {
   return (
     <figure className="relative h-[320px] w-full sm:h-[400px] lg:h-[440px]">
       <canvas ref={ref} className="absolute inset-0 h-full w-full font-mono" role="img" aria-label="Processes passing messages through a ring of shared memory" />
-      <figcaption className="absolute inset-x-0 -bottom-6 text-center font-mono text-[10px] text-muted">Illustrative animation.</figcaption>
+      <figcaption className="absolute inset-x-0 -bottom-6 text-center font-mono text-[10px] text-muted"></figcaption>
     </figure>
   );
 }
