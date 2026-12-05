@@ -6,7 +6,7 @@ const PATHS = [
 
 export default function MessagePath() {
   return (
-    <section id="path" className="section scroll-mt-28 py-16">
+    <section id="path" className="section scroll-mt-28 py-16 max-sm:hidden">
       <div>
         <p className="kicker text-muted">[ The message path ]</p>
         <h2 className="display mt-4 max-w-2xl text-3xl font-semibold sm:text-5xl">Fewer stops between two processes.</h2>
